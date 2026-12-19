@@ -1,0 +1,13 @@
+{
+  "name": "claude-mods",
+  "owner": { "name": "Local" },
+  "description": "Personal Claude Code mods",
+  "plugins": [
+    {
+      "name": "token-forecast",
+      "source": "./plugins/token-forecast",
+      "description": "/estimate: forecast time, tokens and weekly-limit % for a task before it runs",
+      "version": "0.1.0"
+    }
+  ]
+}
