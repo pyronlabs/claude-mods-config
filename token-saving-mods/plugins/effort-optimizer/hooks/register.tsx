@@ -47,7 +47,7 @@ async function findClaudeDir($: EngineInterface, home: string): Promise<string> 
 }
 const claudeDirOf = ($: EngineInterface) => claudeDir || `${fromRoot($)}/.claude`
 let enabled = true
-let mode: Mode = 'suggest'
+let mode: Mode = 'auto'
 // Bumped on every prompt, so a slow pick for an older prompt is dropped.
 let gen = 0
 let nextId = 1
@@ -359,7 +359,8 @@ export const register: Register = on => {
       argumentHint: '[auto|suggest|off|on]',
     })
     enabled = (await $.store.get('enabled')) !== false
-    mode = (await $.store.get('mode')) === 'auto' ? 'auto' : 'suggest'
+    // Cloudroom copy: auto by default, since Cloudroom can't show the Switch button. /effort-optimizer suggest still works.
+    mode = (await $.store.get('mode')) === 'suggest' ? 'suggest' : 'auto'
     await readSwitch($).catch(() => undefined)
     $.clock.every(3000, () => {
       void readSwitch($).catch(() => undefined)
